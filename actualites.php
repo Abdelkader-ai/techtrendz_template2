@@ -1,0 +1,18 @@
+<?php
+require_once __DIR__ . "/lib/config.php";
+require_once __DIR__ . "/lib/pdo.php";
+require_once __DIR__ . "/lib/article.php";
+
+$articles = getArticles($pdo);
+
+require_once __DIR__ . "/templates/header.php";
+?>
+
+<h1>TechTrendz Actualités</h1>
+<div class="row text-center">
+    <?php foreach ($articles as $article) { ?>
+        <?php require __DIR__ . "/templates/article_part.php"; ?>
+    <?php } ?>
+</div>
+
+<?php require_once __DIR__ . "/templates/footer.php"; ?>
